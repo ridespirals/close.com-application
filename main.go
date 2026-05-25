@@ -25,6 +25,8 @@ func main() {
 	err = json.Unmarshal([]byte(data), &traits)
 	log.Printf("%#v", traits)
 
+	final := make([]string, len(traits.Traits))
+
 	for _, t := range traits.Traits {
 		hash, err := blake2b.New(64, []byte(Key))
 		if err != nil {
@@ -37,5 +39,11 @@ func main() {
 		fmt.Println(t)
 		fmt.Printf("%x\n", bs)
 		fmt.Println()
+		final = append(final, string(bs))
 	}
+
+	fmt.Println("Final")
+	fmt.Println("======")
+	fmt.Printf("%#v", final)
+	fmt.Println()
 }
