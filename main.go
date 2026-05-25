@@ -25,5 +25,17 @@ func main() {
 	err = json.Unmarshal([]byte(data), &traits)
 	log.Printf("%#v", traits)
 
-	hash := blake2b.New(64, Key)
+	for _, t := range traits.Traits {
+		hash, err := blake2b.New(64, []byte(Key))
+		if err != nil {
+			log.Fatal("Could not create blake2b hasher", err)
+		}
+
+		hash.Write([]byte(t))
+		bs := hash.Sum(nil)
+
+		fmt.Println(t)
+		fmt.Printf("%x\n", bs)
+		fmt.Println()
+	}
 }
