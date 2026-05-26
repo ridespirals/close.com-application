@@ -27,7 +27,7 @@ func main() {
 
 	final := make([]string, len(traits.Traits))
 
-	for _, t := range traits.Traits {
+	for i, t := range traits.Traits {
 		hash, err := blake2b.New(64, []byte(Key))
 		if err != nil {
 			log.Fatal("Could not create blake2b hasher", err)
@@ -39,11 +39,16 @@ func main() {
 		fmt.Println(t)
 		fmt.Printf("%x\n", bs)
 		fmt.Println()
-		final = append(final, string(bs))
+		final[i] = fmt.Sprintf("%x", bs)
+	}
+
+	jsonData, err := json.Marshal(final)
+	if err != nil {
+		log.Fatalf("error marshaling json: %v", err)
 	}
 
 	fmt.Println("Final")
 	fmt.Println("======")
-	fmt.Printf("%#v", final)
+	fmt.Println(string(jsonData))
 	fmt.Println()
 }
